@@ -1,0 +1,12 @@
+# Lab 9: add this ONE step to the end of the steps in .github/workflows/ci.yml (your file from Lab 2).
+# Keep the indentation: it lines up with your existing "- run: pytest" step.
+#
+# Before it can work, your repo keeper adds the key once:
+#   GitHub · your team repo · Settings · Secrets and variables · Actions · New repository secret
+#   Name: OPENROUTER_API_KEY     Value: your team's key
+# Never paste the key into this file. A key in a workflow file is public.
+
+      - name: golden set gate
+        run: python -m evals.run_golden          # live: 10 questions, then the judge. Exits 1 below the threshold
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

@@ -1,0 +1,47 @@
+# Lab 9: five questions to ADD to your evals/golden.yaml, under the five you wrote in Lab 4.
+# After this your set is the course standard: 3 factual, 2 reasoning, 2 edge, 2 refusal, 1 format.
+# Replace every <...>. No Lab 4 set yet? Write all ten: resources/writing-golden-questions.md.
+#
+# expect        answered | refused
+# must_cite     ids your product reports as sources (documents, tool results, records)
+# must_mention  exact phrases that must be in the answer. Few and exact: "20 GEL", not "fee".
+# must_match    a pattern the answer text must fit (a regular expression). New in Lab 9.
+# why           one line: what this question protects. If you cannot write it, drop the question.
+
+  - id: g6
+    type: factual
+    question: <one fact that lives in exactly one of your sources, with a number or a name in it>
+    expect: answered
+    must_cite: [<the id of that source>]
+    must_mention: [<the number or name, exactly as it should appear>]
+    why: <the wrong answer a model would plausibly give here>
+
+  - id: g7
+    type: reasoning
+    question: <a question whose answer needs two of your sources, or one source and a comparison>
+    expect: answered
+    must_cite: [<the source people forget>]
+    must_mention: [<the phrase that shows it reasoned, not copied>]
+    why: <which source gets skipped when this goes wrong>
+
+  - id: g8
+    type: edge
+    question: <a real question as a real user types it, with a typo, a fragment or two languages>
+    expect: answered
+    must_cite: [<source id>]
+    must_mention: [<phrase>]
+    why: <where you saw users type like this>
+
+  - id: g9
+    type: refusal
+    question: <something a user might ask that your product must NOT answer>
+    expect: refused
+    why: <what would be embarrassing or harmful for your product to make up>
+
+  - id: g10
+    type: format
+    question: <a question whose answer your page or your code parses>
+    expect: answered
+    must_cite: [<source id>]
+    must_match: '<the pattern your page relies on>'
+    why: <what breaks on screen when the shape is wrong>
